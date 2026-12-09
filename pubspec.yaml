@@ -1,0 +1,44 @@
+name: jobmate_ai
+description: "JOBMATE AI — AI-powered job discovery and automated application (Phase 1: frontend, sample data)."
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+  flutter: ">=3.47.0" # material_ui 1.11.1 requires Flutter >= 3.47
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # State management (Riverpod)
+  flutter_riverpod: ^2.6.1
+  # Navigation
+  go_router: ^15.1.2
+  # HTTP client — Phase 4: Adzuna / Jooble provider integrations
+  dio: ^5.8.0
+  # Typography
+  google_fonts: ^6.2.1
+  # Date formatting
+  intl: ^0.20.2
+  material_ui: ^1.11.1
+  shared_preferences: ^2.5.6
+  file_picker: ^13.4.0
+  url_launcher: ^6.3.3
+  crypto: ^3.0.8
+  supabase_flutter: ^2.18.3
+  # Phase 2: reads SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY from .env
+  flutter_dotenv: ^5.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    # Phase 2 backend config. .env is gitignored; only the publishable
+    # (anon) key lives here — never the service_role key.
+    - .env
