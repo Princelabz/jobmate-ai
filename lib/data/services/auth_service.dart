@@ -126,6 +126,20 @@ class SupabaseAuthService implements AuthService {
   final ProfileRepository _profiles;
   UserProfile? _cachedProfile;
 
+  /// Where Supabase email links (confirmation, password reset) send
+  /// the user back to: this app's own address, derived from the page
+  /// the app is running on — `https://princelabz.github.io/jobmate-ai/`
+  /// on the hosted deployment, `http://localhost:8321/` in local
+  /// previews. Stated explicitly because relying on the project's
+  /// Site URL sent confirmation links to the bare Pages root (verified
+  /// live 9 Dec 2026 — the link landed on a GitHub Pages 404 page).
+  /// Must stay in the dashboard's allowed Redirect URLs.
+  static String get _emailRedirectUrl {
+    final base = Uri.base;
+    final path = base.path.endsWith('/') ? base.path : '${base.path}/';
+    return '${base.origin}$path';
+  }
+
   SupabaseClient get _client {
     final injected = _injectedClient;
     if (injected != null) return injected;
@@ -256,6 +270,7 @@ class SupabaseAuthService implements AuthService {
       final res = await _client.auth.signUp(
         email: email,
         password: password,
+        emailRedirectTo: _emailRedirectUrl,
         data: {'name': name.trim()},
       );
       // No session means Supabase is waiting for email confirmation:
@@ -306,11 +321,15 @@ class SupabaseAuthService implements AuthService {
   @override
   Future<void> sendPasswordReset(String email) async {
     try {
-      // No redirectTo: Supabase uses the project's Site URL
-      // (Dashboard → Authentication → URL Configuration). The
-      // in-app recovery screen handles the link once the Site URL
-      // points at the app.
-      await _client.auth.resetPasswordForEmail(email);
+      // Explicit redirect: relying on the project's Site URL sent
+      // confirmation links to the bare Pages root (verified live
+      // 9 Dec 2026 — the link landed on a GitHub Pages 404), so the
+      // app states the address itself. Must stay in the dashboard's
+      // allowed Redirect URLs.
+      await _client.auth.resetPasswordForEmail(
+        email,
+        redirectTo: _emailRedirectUrl,
+      );
     } on AuthException catch (e) {
       throw AuthFailure(friendlyAuthError(e));
     } catch (e) {
