@@ -1,0 +1,56 @@
+# Deploy JOBMATE AI (Flutter web) to GitHub Pages.
+# The build runs in GitHub Actions from the pushed source, so no binary
+# build output ever needs to be pushed to the repo. The .env file is created
+# at build time from repository secrets (SUPABASE_URL and
+# SUPABASE_PUBLISHABLE_KEY — publishable client key only, never the
+# service_role key) and bundled as a Flutter asset.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.0"
+          channel: stable
+
+      - name: Create .env from repository secrets
+        run: |
+          printf 'SUPABASE_URL=%s\nSUPABASE_PUBLISHABLE_KEY=%s\n' \
+            "${{ secrets.SUPABASE_URL }}" \
+            "${{ secrets.SUPABASE_PUBLISHABLE_KEY }}" > .env
+
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+      - run: flutter build web --release --no-web-resources-cdn --base-href /jobmate-ai/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
