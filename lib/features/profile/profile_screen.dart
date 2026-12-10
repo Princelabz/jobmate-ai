@@ -298,6 +298,22 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                   const Divider(height: 1),
                   _DetailRow(
+                    icon: Icons.business_center_outlined,
+                    label: 'Preferred roles',
+                    value: user == null || user.preferredRoles.isEmpty
+                        ? '—'
+                        : user.preferredRoles.join(', '),
+                  ),
+                  const Divider(height: 1),
+                  _DetailRow(
+                    icon: Icons.location_on_outlined,
+                    label: 'Preferred locations',
+                    value: user == null || user.preferredLocations.isEmpty
+                        ? '—'
+                        : user.preferredLocations.join(', '),
+                  ),
+                  const Divider(height: 1),
+                  _DetailRow(
                     icon: Icons.home_work_outlined,
                     label: 'Work mode',
                     value: user?.workMode ?? '—',
