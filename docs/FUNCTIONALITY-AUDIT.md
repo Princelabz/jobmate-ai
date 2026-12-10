@@ -1,4 +1,4 @@
-# JOBMATE AI — Functionality Audit
+# Jobzfy — Functionality Audit
 
 Audited 2026-11-19. Method: every Dart file read (52 files), every
 interactive element checked against its handler, every `context.go/push`
@@ -46,7 +46,7 @@ work, or is half-wired. LOW = cosmetic, latent, or edge-case.
 |---|-----|---------|----------|
 | B1 | HIGH | **Resume upload picks no file.** No `file_picker` dependency, no picker code anywhere. "Pick PDF"/"Pick DOCX" just set a hardcoded filename string. No type/size validation (the "PDF or DOCX, up to 5 MB" label is unenforced), no remove/re-pick control. | `features/onboarding/resume_upload_screen.dart:20-31,85-99`, `pubspec.yaml` |
 | B2 | HIGH | **Resume analysis is fully hardcoded.** `initState` builds a fixed `ResumeData(fileName: 'Alex_Sharma_Resume.pdf', 184 KB, …)`. It never reads the provider's `resumeFileName` or any file. Picking DOCX still shows the PDF name. Direct navigation shows the identical sample. | `features/onboarding/resume_analysis_screen.dart:30-55` |
-| B3 | HIGH | **Resume-analysis edits are discarded.** Summary/skills edits live only in local state; "Confirm & Continue" only saves the (hardcoded) filename string, then shows a misleading "Resume saved. Welcome to JOBMATE AI!" snackbar. There is no provider/repository for `ResumeData`. | `features/onboarding/resume_analysis_screen.dart:211-223` |
+| B3 | HIGH | **Resume-analysis edits are discarded.** Summary/skills edits live only in local state; "Confirm & Continue" only saves the (hardcoded) filename string, then shows a misleading "Resume saved. Welcome to Jobzfy!" snackbar. There is no provider/repository for `ResumeData`. | `features/onboarding/resume_analysis_screen.dart:211-223` |
 | B4 | HIGH | **Profile edit overwrites the user's data with defaults.** The form never prefills from the existing profile: controllers start blank/`'0'`/`'5'`, skills/roles/locations/work-mode default to `{'Python','SQL'}` / `{'Data Analyst'}` / `{'Bengaluru'}` / `Hybrid`. Editing destroys real education/skills/roles/locations/salary unless re-entered. Name, email, headline, phone have no editable fields at all. | `features/onboarding/profile_setup_screen.dart:28-63,85-110` |
 | B5 | MED | **Post-save flow is wrong for editing.** `_submit` unconditionally goes to `/resume-upload` — an editing user is forced into onboarding with no return to `/profile` and no "Profile saved" confirmation. | `features/onboarding/profile_setup_screen.dart:85-110` |
 | B6 | MED | Required-checks masked by pre-selected defaults (`_skills`, `_roles` start non-empty, so the ≥1 skill/role error is unreachable unless the user deselects everything). Locations are not validated at all (zero locations submits fine). Experience defaults `'0'`, salary `'5'` pass without input. | `features/onboarding/profile_setup_screen.dart:28-63,90-108` |

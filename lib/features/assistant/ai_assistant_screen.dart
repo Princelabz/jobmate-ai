@@ -425,7 +425,7 @@ class _AIAssistantScreenState extends ConsumerState<AIAssistantScreen> {
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Text(
-                          'JOBMATE is typing…',
+                          'Jobzfy is typing…',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                             fontStyle: FontStyle.italic,

@@ -29,7 +29,7 @@ import '../../features/profile/profile_screen.dart';
 import '../../features/profile/settings_screen.dart';
 import '../../features/shell/app_shell.dart';
 
-/// GoRouter configuration for JOBMATE AI.
+/// GoRouter configuration for Jobzfy.
 ///
 /// Structure:
 /// - Auth flow (no shell): splash → onboarding → login / register /

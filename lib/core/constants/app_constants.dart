@@ -1,6 +1,6 @@
-/// App-wide constants for JOBMATE AI (Phase 1).
+/// App-wide constants for Jobzfy (Phase 1).
 abstract final class AppConstants {
-  static const String appName = 'JOBMATE AI';
+  static const String appName = 'Jobzfy';
 
   /// Shown wherever sample data appears. Phase 1 has no backend and no
   /// live job providers — sample jobs must never be mistaken for real

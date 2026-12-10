@@ -1,4 +1,4 @@
-# JOBMATE AI — Architecture
+# Jobzfy — Architecture
 
 > Phase 1 document. Updated 2026-11-18. The architecture below is the
 > complete target design; Phase 1 implements the frontend with sample data
@@ -7,7 +7,7 @@
 
 ## 1. Product summary
 
-JOBMATE AI is an AI-powered job discovery and automated application
+Jobzfy is an AI-powered job discovery and automated application
 mobile app (Android first, architecture ready for iOS). It discovers jobs
 from authorized providers, understands the user's resume, scores each job
 transparently from 0–100, prepares tailored cover letters and — only
@@ -132,7 +132,7 @@ Rules:
 
 ### 3.4 Design system
 
-- Brand: JOBMATE AI. Primary indigo `#4F46E5` (light) / `#818CF8`
+- Brand: Jobzfy. Primary indigo `#4F46E5` (light) / `#818CF8`
   (dark). Success emerald `#10B981`, warning amber `#F59E0B`, danger
   `#EF4444`, info sky `#0EA5E9`.
 - Light: background `#F6F7FB`, surface `#FFFFFF`, outline `#E5E7EB`,

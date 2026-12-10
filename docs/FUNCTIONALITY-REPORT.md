@@ -1,4 +1,4 @@
-# JOBMATE AI — Functionality Report
+# Jobzfy — Functionality Report
 
 **Date:** 2026-11-19
 **Scope:** Fix the EXISTING Phase 1 app. No redesign, no new template, no deleted

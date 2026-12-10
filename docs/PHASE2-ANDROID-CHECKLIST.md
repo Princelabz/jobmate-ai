@@ -1,4 +1,4 @@
-# JobMate AI — Android Chrome Testing Checklist
+# Jobzfy — Android Chrome Testing Checklist
 
 **App:** https://princelabz.github.io/jobmate-ai/
 **Phone:** your own Android phone, Chrome browser

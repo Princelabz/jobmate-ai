@@ -89,7 +89,7 @@ void main() {
   group('Widgets', () {
     testWidgets('app boots and shows the splash screen', (tester) async {
       await tester.pumpWidget(const ProviderScope(child: MyApp()));
-      expect(find.text('JOBMATE AI'), findsOneWidget);
+      expect(find.text('Jobzfy'), findsOneWidget);
       // Splash auto-navigates after 2s.
       await tester.pump(const Duration(seconds: 3));
       await tester.pumpAndSettle();

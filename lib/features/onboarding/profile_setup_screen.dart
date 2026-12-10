@@ -249,7 +249,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Tell us about yourself so JOBMATE AI can match you with '
+                'Tell us about yourself so Jobzfy can match you with '
                 'the right jobs.',
                 style: theme.textTheme.bodyLarge?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,

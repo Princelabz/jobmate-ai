@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/application.dart';
 
-/// JOBMATE AI colour system.
+/// Jobzfy colour system.
 ///
 /// Light and dark palettes are defined side by side so every widget can
 /// resolve colours from the active [ThemeData] instead of hardcoding them.

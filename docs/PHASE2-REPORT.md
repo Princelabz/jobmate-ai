@@ -1,4 +1,4 @@
-# JOBMATE AI — Phase 2 report
+# Jobzfy — Phase 2 report
 
 **Date:** 7 December 2026
 **Scope:** real Supabase backend — Auth, PostgreSQL, Storage — wired

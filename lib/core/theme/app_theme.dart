@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
-/// JOBMATE AI Material 3 themes (light + dark).
+/// Jobzfy Material 3 themes (light + dark).
 ///
 /// Radius: cards 16, buttons 12, chips pill.
 /// Typography: Inter throughout.

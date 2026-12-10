@@ -81,7 +81,7 @@ class AutoApplySettingsScreen extends ConsumerWidget {
             SwitchListTile(
               title: const Text('Enable auto-apply'),
               subtitle: const Text(
-                'JOBMATE AI applies only to jobs that pass your rules.',
+                'Jobzfy applies only to jobs that pass your rules.',
               ),
               value: rules.enabled,
               onChanged: (v) {
@@ -211,7 +211,7 @@ class AutoApplySettingsScreen extends ConsumerWidget {
               'restrictions, never store external account passwords, and '
               'never report an application as submitted without '
               'confirmation. If a platform does not permit automated '
-              'submission, JOBMATE AI prepares the application and opens '
+              'submission, Jobzfy prepares the application and opens '
               'the official application page instead.',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,

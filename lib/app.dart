@@ -16,7 +16,7 @@ class MyApp extends ConsumerWidget {
     final themeMode = ref.watch(themeModeProvider);
     final router = ref.watch(routerProvider);
     return MaterialApp.router(
-      title: 'JOBMATE AI',
+      title: 'Jobzfy',
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: rootScaffoldMessengerKey,
       theme: AppTheme.light,

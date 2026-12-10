@@ -1,4 +1,4 @@
-# JOBMATE AI — Phase 2 starter pack
+# Jobzfy — Phase 2 starter pack
 
 Prepared 2026-11-19. Phase 1 (all 21 screens, verified clean) is done;
 this pack removes the setup work that stood between Prince and Phase 2,

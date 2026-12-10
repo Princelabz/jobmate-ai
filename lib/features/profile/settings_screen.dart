@@ -148,7 +148,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     context: context,
                     builder: (dialogContext) => AlertDialog(
                       title: const Text('Sign out?'),
-                      content: const Text('Sign out of JOBMATE AI?'),
+                      content: const Text('Sign out of Jobzfy?'),
                       actions: [
                         TextButton(
                           onPressed: () =>
